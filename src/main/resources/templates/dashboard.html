@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SmartLearn Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/dashboard">SmartLearn</a>
+
+        <div>
+            <a href="/dashboard" class="btn btn-outline-light btn-sm">Home</a>
+            <a href="/register" class="btn btn-outline-light btn-sm">Register Student</a>
+            <a href="/students" class="btn btn-outline-light btn-sm">View Students</a>
+            <a href="/quiz" class="btn btn-outline-light btn-sm">Start Quiz</a>
+            <a href="/courses" class="btn btn-outline-light btn-sm">View Courses</a>
+            <a href="/admin" class="btn btn-warning btn-sm">Admin Panel</a>
+            <a href="/admin/add-course" class="btn btn-success btn-sm">Add Course</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- ✅ DASHBOARD -->
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">📊 SmartLearn Analytics Dashboard</h2>
+
+    <div class="row text-center">
+
+        <!-- Total Students -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow bg-primary text-white">
+                <div class="card-body">
+                    <h4>Total Students</h4>
+                    <h2 th:text="${totalStudents}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beginners -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow bg-danger text-white">
+                <div class="card-body">
+                    <h4>Beginners</h4>
+                    <h2 th:text="${beginnerCount}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow bg-warning text-dark">
+                <div class="card-body">
+                    <h4>Intermediate</h4>
+                    <h2 th:text="${intermediateCount}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow bg-success text-white">
+                <div class="card-body">
+                    <h4>Advanced</h4>
+                    <h2 th:text="${advancedCount}">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Average Marks -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow bg-dark text-white">
+                <div class="card-body">
+                    <h4>Average Marks</h4>
+                    <h2 th:text="${averageMarks}">0</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="text-center mt-4">
+        <a href="/quiz" class="btn btn-primary">Start Quiz</a>
+        <a href="/courses" class="btn btn-success">Explore Courses</a>
+    </div>
+
+    <!-- ✅ 📊 CHART SECTION -->
+    <hr class="mt-5">
+
+    <h3 class="text-center mb-4">📊 Student Analytics</h3>
+
+    <div class="row">
+        <div class="col-md-6">
+            <canvas id="levelChart"></canvas>
+        </div>
+
+        <div class="col-md-6">
+            <canvas id="marksChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- ✅ CHART SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // 📊 LEVEL CHART
+    fetch('/api/level-stats')
+    .then(res => res.json())
+    .then(data => {
+
+        new Chart(document.getElementById('levelChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Beginner', 'Intermediate', 'Advanced'],
+                datasets: [{
+                    label: 'Students Level',
+                    data: [
+                        data.Beginner,
+                        data.Intermediate,
+                        data.Advanced
+                    ]
+                }]
+            }
+        });
+
+    });
+
+    // 📊 AVERAGE MARKS
+    fetch('/api/average-marks')
+    .then(res => res.json())
+    .then(avg => {
+
+        new Chart(document.getElementById('marksChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Average Marks'],
+                datasets: [{
+                    data: [avg, 100 - avg]
+                }]
+            }
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

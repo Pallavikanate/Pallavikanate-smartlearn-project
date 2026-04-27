@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SmartLearn Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .question-box {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+            border: 1px solid #ddd;
+        }
+
+        label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .no-data {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧠 SmartLearn Quiz</h1>
+
+    <form action="/quiz/submit" method="post">
+
+        <!-- Student Name -->
+        <div class="input-box">
+            <input type="text" name="studentName" placeholder="Enter your name" required>
+        </div>
+
+        <!-- If NO questions -->
+        <div th:if="${#lists.isEmpty(quizList)}" class="no-data">
+            No questions available. Please add questions in database.
+        </div>
+
+        <!-- Questions -->
+        <div th:each="quiz : ${quizList}" class="question-box">
+
+            <h3 th:text="${quiz.question != null ? quiz.question : 'No Question'}"></h3>
+
+            <label>
+                <input type="radio" th:name="${quiz.id}" th:value="${quiz.optionA}" required>
+                <span th:text="${quiz.optionA}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${quiz.id}" th:value="${quiz.optionB}">
+                <span th:text="${quiz.optionB}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${quiz.id}" th:value="${quiz.optionC}">
+                <span th:text="${quiz.optionC}"></span>
+            </label>
+
+            <label>
+                <input type="radio" th:name="${quiz.id}" th:value="${quiz.optionD}">
+                <span th:text="${quiz.optionD}"></span>
+            </label>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

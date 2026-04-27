@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body { font-family: Arial; }
+        table { border-collapse: collapse; width: 80%; margin: auto; }
+        th, td { border: 1px solid black; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Student Dashboard</h2>
+
+<h3 style="text-align:center;">
+    Welcome, <span th:text="${studentName}"></span>
+</h3>
+
+<table>
+    <tr>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Level</th>
+        <th>Recommendation</th>
+        <th>Date</th>
+    </tr>
+
+    <tr th:each="r : ${results}">
+        <td th:text="${r.score}"></td>
+        <td th:text="${r.totalQuestions}"></td>
+        <td th:text="${r.percentage}"></td>
+        <td th:text="${r.level}"></td>
+        <td th:text="${r.recommendation}"></td>
+        <td th:text="${r.attemptDate}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

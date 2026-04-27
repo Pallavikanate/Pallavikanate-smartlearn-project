@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SmartLearn Courses</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f5f9;
+            margin:0;
+            padding:0;
+        }
+
+        h1{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:8px;
+            box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+            margin-top:20px;
+        }
+
+        iframe{
+            border-radius:6px;
+            margin-top:10px;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:10px;
+            padding:8px 14px;
+            background:#1976d2;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .btn:hover{
+            background:#0d5bb5;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎓 SmartLearn Courses</h1>
+
+<div class="container">
+
+    <!-- ✅ Show message if no courses -->
+    <div th:if="${#lists.isEmpty(courses)}">
+        <h3 style="text-align:center;">No courses available</h3>
+    </div>
+
+    <!-- ✅ Course List -->
+    <div th:each="c : ${courses}" class="card">
+
+        <h2 th:text="${c.title}"></h2>
+
+        <p th:text="${c.description}"></p>
+
+        <!-- 🎥 VIDEO -->
+        <iframe width="100%" height="300"
+                th:src="${c.videoUrl != null} ? ${c.videoUrl.replace('watch?v=', 'embed/')} : ''"
+                frameborder="0"
+                allowfullscreen>
+        </iframe>
+
+        <!-- 📄 NOTES -->
+        <div>
+            <a th:if="${c.notesUrl != null}"
+               th:href="${c.notesUrl}"
+               target="_blank"
+               class="btn">
+                📄 View Notes
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
